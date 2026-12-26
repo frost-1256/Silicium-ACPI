@@ -13066,6 +13066,17 @@ DefinitionBlock ("", "DSDT", 2, "QCOMM ", "SDM7280 ", 0x00000003)
 
         Device (ADSP)
         {
+            Name (_DEP, Package (0x08)  // _DEP: Dependencies (v35: wait for SSDD/PIL/GLNK/PDSR/TFTP; omit ARPC)
+            {
+                \_SB.PEP0, 
+                \_SB.PILC, 
+                \_SB.GLNK, 
+                \_SB.IPC0, 
+                \_SB.RPEN, 
+                \_SB.SSDD, 
+                \_SB.TFTP, 
+                \_SB.PDSR
+            })
             Name (_HID, "QCOM0A1B")  // _HID: Hardware ID
             Method (_STA, 0, NotSerialized)  // _STA: Status
             {
